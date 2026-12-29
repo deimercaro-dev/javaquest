@@ -257,7 +257,20 @@ export function Playground({ lessonId }: { lessonId?: string }) {
         sandbox="allow-scripts"
         srcDoc={sandbox || undefined}
         onLoad={sandbox ? connect : undefined}
-        style={{ display: 'none' }}
+        aria-hidden="true"
+        tabIndex={-1}
+        // Keep it rendered inside the viewport: with display: none, Chrome gives this sandboxed
+        // process the lowest priority and Java may never finish loading on modest computers.
+        style={{
+          position: 'fixed',
+          right: 0,
+          bottom: 0,
+          width: 1,
+          height: 1,
+          border: 0,
+          opacity: 0,
+          pointerEvents: 'none',
+        }}
       />
       <div className="editor-container">
         <div className="editor-toolbar">
