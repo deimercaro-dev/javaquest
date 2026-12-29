@@ -28,7 +28,7 @@ La sincronización de completaciones necesita tanto la configuración publicable
 
 ## Vercel Hobby
 
-Importa `DEIMER-PY/javaquest` en tu espacio Hobby. Framework: Next.js; raíz: repositorio; build: `npm run build`. El build descarga el compilador y verifica sus hashes. Configura las variables de Supabase en el entorno adecuado y publica. Agrega la URL definitiva a los callbacks de Supabase.
+Importa `deimercaro-dev/javaquest` en tu espacio Hobby. Framework: Next.js; raíz: repositorio; build: `npm run build`. El build descarga el compilador y verifica sus hashes. Configura las variables de Supabase en el entorno adecuado y publica. Agrega la URL definitiva a los callbacks de Supabase.
 
 Si no has conectado Supabase, puedes publicar contenido y playground; la pantalla de login informa que las cuentas aún no están habilitadas. No lo describas como sincronización lista hasta comprobar OAuth y RLS.
 

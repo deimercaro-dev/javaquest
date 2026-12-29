@@ -1,43 +1,51 @@
-# JavaQuest ☕
+<img src="docs/images/social.png" alt="JavaQuest. Learn Java in your browser." width="100%">
 
-**Aprende Java, un paso a la vez.** Una plataforma educativa gratuita para aprender con tu clase, experimentar con código real y construir tus primeros proyectos.
+# JavaQuest
 
-[![JavaQuest checks](https://github.com/DEIMER-PY/javaquest/actions/workflows/ci.yml/badge.svg)](https://github.com/DEIMER-PY/javaquest/actions/workflows/ci.yml)
+Learn Java in your browser: 30 lessons in Spanish and English, with a real compiler that runs on the page.
 
-**Demo pública:** https://javaquest-gamma.vercel.app — las lecciones, el temario, el glosario y el playground se pueden explorar sin crear una cuenta. La sincronización de progreso mediante Supabase requiere configurar las variables y proveedores OAuth descritos en la guía de instalación.
+[![Checks](https://github.com/deimercaro-dev/javaquest/actions/workflows/ci.yml/badge.svg)](https://github.com/deimercaro-dev/javaquest/actions/workflows/ci.yml)
 
-[English documentation](docs/README.en.md) · [Diseño y referencias](docs/design-system.md) · [Arquitectura](docs/architecture.md) · [Instalación](docs/setup.md) · [Ruta educativa](docs/curriculum.md) · [Verificación](docs/verification.md)
+**[Open the live demo](https://javaquest-gamma.vercel.app/en)** · [Setup guide](docs/setup.md) · [Architecture](docs/architecture.md) · [Leer en español](README.es.md)
 
-![Portada pública de JavaQuest en modo oscuro](docs/images/landing-desktop-dark.png)
+## What you can do
 
-## Qué incluye
+- **Learn.** 30 lessons, from the history of Java to objects and collections.
+- **Practise.** Write Java and run it on the page. No account needed.
+- **Build.** Three guided projects: a calculator, a guessing game and a task manager. These need a JDK on your computer.
+- **Look things up.** A bilingual glossary of 30 terms, linked to the lessons.
 
-- 30 lecciones completas en español e inglés: historia, JVM, herramientas, tipos, control de flujo, métodos, arrays, objetos y colecciones.
-- Portada pública con temario desplegable y un glosario bilingüe de treinta conceptos, búsqueda por categoría y enlaces a las lecciones.
-- Playground propio con javac y TeaVM en WebAssembly: ejecuta Java en tu navegador, sin API de pago.
-- Tres proyectos locales guiados: calculadora, adivina el número y gestor de tareas.
-- Evaluaciones, progreso, XP, logros y sesiones diarias. Las cuentas se sincronizan mediante Supabase cuando está configurado.
-- Diseño responsive, tema claro/oscuro, navegación con teclado y movimiento reducido.
-- Identidad negro/amarillo inspirada en JSCamp, monograma JQ y fuentes gratuitas autoalojadas. El modo oscuro es inicial y se conserva la preferencia del visitante.
-- Ruta de ampliación hacia pruebas, SQL, JDBC, Hibernate, Spring Boot y un proyecto frontend + API + MySQL.
+Later units, such as SQL and Spring Boot, are marked as upcoming.
 
-Los módulos futuros se muestran como **próximamente**. No se presentan como cursos terminados.
+## How it runs Java in a browser
 
-## Ejecutar localmente
+<img src="docs/images/playground-run.png" alt="The JavaQuest playground after a run. The output panel shows: Hola, JavaQuest!" width="100%">
 
-Necesitas Node.js 22 o superior y Git. No necesitas Java para ejecutar la aplicación web.
+The compiler is `javac` with TeaVM, built for WebAssembly. Your code compiles and runs on your own machine, not on a server.
+
+- The first run downloads about 7 MB, so it takes longer than the next ones.
+- Each run stops at 5 seconds or 32 KB of output.
+- It covers what the lessons teach, not a full desktop JDK. `Scanner` does not work here.
+
+## Accounts and progress
+
+Your progress and drafts stay in your browser. The code also supports accounts with Supabase, but the live demo does not have them connected. The [setup guide](docs/setup.md) explains how to add them.
+
+## Run it locally
+
+You need Git and Node.js 22 or later. You don't need Java.
 
 ```bash
-git clone https://github.com/DEIMER-PY/javaquest.git
+git clone https://github.com/deimercaro-dev/javaquest.git
 cd javaquest
 npm ci
 npm run java:prepare
 npm run dev
 ```
 
-Abre http://localhost:3000. Para las cuentas, copia `.env.example` a `.env.local` y sigue [la configuración de Supabase](docs/setup.md). Sin credenciales, las lecciones y el playground funcionan y la interfaz identifica el progreso como local.
+Open http://localhost:3000/en.
 
-La portada está en `/es` o `/en`, el panel en `/es/dashboard` y el glosario en `/es/glossary`. Puedes consultar el contenido y practicar antes de crear una cuenta.
+## Tests
 
 ```bash
 npm run typecheck
@@ -45,46 +53,14 @@ npm run lint
 npm test
 node scripts/verify-java.mjs
 npm run build
-npm start
 ```
 
-Para pruebas de navegador, inicia la app y ejecuta `npm run test:e2e`. La configuración local usa Chrome instalado; en CI se instala Chromium.
+For the browser tests, start the app and run `npm run test:e2e` in a second terminal. They use your installed Chrome.
 
-La auditoría visual recorre 288 combinaciones de pantalla, idioma y tema. Para actualizar las capturas reales de ambos temas ejecuta `node scripts/capture-design.mjs`; `BASE_URL` permite apuntar a otro puerto local.
+## Contributing
 
-![JavaQuest en modo claro](docs/images/landing-desktop-light.png)
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first. The other guides are in Spanish: [curriculum](docs/curriculum.md), [design system](docs/design-system.md) and [verification](docs/verification.md).
 
-## Límites del playground
+## License
 
-El compilador real cubre los fundamentos de la ruta; no implementa todas las APIs de un JDK de escritorio. **Scanner no está disponible.** Los proyectos interactivos de terminal, Spring Boot y MySQL se ejecutan localmente con un JDK, siguiendo instrucciones del curso. La ejecución tiene límite de 5 segundos y 32 KB de salida, y la compilación puede tardar en dispositivos modestos.
-
-![Playground Java real](docs/images/playground.png)
-
-## Costo y publicación
-
-El proyecto está diseñado para planes gratuitos: Vercel Hobby, Supabase Free y subdominio del proveedor. No tiene pagos ni suscripciones para alumnos. Las cuotas de los proveedores siguen aplicando: el presupuesto cero no equivale a capacidad ilimitada. No uses planes de prueba que cambien automáticamente a pago.
-
-La organización Supabase detectada durante la preparación ya tenía dos proyectos activos. La sincronización requiere escoger capacidad gratuita disponible y configurar Google/GitHub OAuth. Consulta [el estado de verificación](docs/verification.md) antes de compartirlo como plataforma con cuentas habilitadas.
-
-## Estructura
-
-```text
-src/app/          Rutas, API y callback OAuth
-src/components/  Interfaz, editor y componentes shadcn/ui
-src/lib/         Currículo, progreso, evaluación y clientes Supabase
-content/es/      Lecciones MDX en español
-content/en/      Lecciones MDX en inglés
-public/          SVG originales y puente aislado del playground
-scripts/         Preparación y comprobación del compilador
-supabase/        Esquema y migraciones con RLS
-tests/           Pruebas de progreso, contenido y navegador
-docs/            Guías, diagramas, capturas y decisiones
-```
-
-## Contribuir y licencias
-
-Lee [CONTRIBUTING.md](CONTRIBUTING.md). Usa Conventional Commits con emoji después del prefijo: `feat(editor): ✨ ...`, `fix(auth): 🐛 ...`, `docs: 📝 ...`.
-
-Código MIT · contenido propio CC BY 4.0 · [atribuciones de terceros](THIRD_PARTY_NOTICES.md).
-
-Creado por **Deimer Jose Caro Silvera** para aprender y compartir con su clase.
+Code under [MIT](LICENSE). Lessons under [CC BY 4.0](CONTENT_LICENSE.md). See the [third-party notices](THIRD_PARTY_NOTICES.md).

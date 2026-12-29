@@ -132,7 +132,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
           <Link href={`/${locale}/resources`}>
             {t(locale, 'Fuentes y herramientas', 'Sources and tools')}
           </Link>
-          <a href="https://github.com/DEIMER-PY/javaquest" target="_blank" rel="noreferrer">
+          <a href="https://github.com/deimercaro-dev/javaquest" target="_blank" rel="noreferrer">
             GitHub <ArrowUpRight size={15} />
           </a>
         </nav>
