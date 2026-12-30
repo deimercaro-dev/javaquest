@@ -4,6 +4,8 @@
     "compiler.wasm": "7f3828e4b7bddf5504dadebfc4016e40f4441e15ee0519071781813ba2ed3a4c",
     "compiler.wasm-runtime.js": "9ff6a6771f698be00ab9d5c7b46d904350a8d4115dc0b409553f31ed66688a55",
     "compile-classlib-teavm.bin": "e80ae10423a39290c5f20b6bb6da34d21c3ad0a75cd8dbdda4998d2813045e15",
-    "runtime-classlib-teavm.bin": "ea670e71967eda93828cb894c1741a8ed2e94b3422eb99cb9eccec0de67daaa8"
+    "runtime-classlib-teavm.bin": "ea670e71967eda93828cb894c1741a8ed2e94b3422eb99cb9eccec0de67daaa8",
+    "LICENSE-APACHE-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "LICENSE-OPENJDK-GPL2-CLASSPATH.html": "555419dd17fb1ef819659a79068ad9288858eb17bdadb0998b0b7e9c567b5a41"
   }
 }

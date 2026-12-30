@@ -15,4 +15,4 @@ Original Byte robot and JVM diagram were drawn as SVG for JavaQuest. They are no
 
 The redesigned JQ brand mark and responsive JVM diagram are original JavaQuest artwork. Inter (Inter Project Authors), Space Grotesk (Space Grotesk Project Authors), and IBM Plex Mono (IBM Corp.) use SIL Open Font License 1.1. Their complete license texts are distributed under `public/licenses/`. Website references inspired color and layout decisions; their logos, illustrations, and course text were not imported.
 
-`scripts/prepare-java.mjs` retrieves the exact runtime resources recorded in `scripts/java-runtime-lock.json` and rejects different SHA-256 hashes. Runtime files are build artifacts rather than committed binaries. Preserve upstream licenses when redistributing those artifacts; the preparation script includes upstream license texts alongside them.
+The compiler files and both upstream license texts are stored unmodified in `vendor/java-runtime/`. `scripts/prepare-java.mjs` checks them against the SHA-256 hashes in `scripts/java-runtime-lock.json` and copies them to `public/java-runtime/`. See `vendor/java-runtime/README.md` for their origin and source code.
