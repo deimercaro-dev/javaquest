@@ -4,3 +4,4 @@ public/java-runtime
 test-results
 playwright-report
 package-lock.json
+vendor/java-runtime

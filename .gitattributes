@@ -1,3 +1,5 @@
 * text=auto eol=lf
 *.png binary
 *.wasm binary
+vendor/java-runtime/* -text
+*.bin binary
